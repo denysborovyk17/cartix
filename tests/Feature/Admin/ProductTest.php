@@ -56,18 +56,20 @@ class ProductTest extends TestCase
 
     public function test_admin_can_edit_a_product(): void
     {
+        $category = Category::factory()->create();
+
+        $brand = Brand::factory()->create();
+
         $product = Product::factory()->create([
             'name' => 'Product before'
         ]);
-
-        $brand = Brand::factory()->create();
 
         $productVariant = ProductVariant::factory()->create([
             'product_id' => $product->id
         ]);
 
         $data = [
-            'category' => $product->category->name,
+            'category' => $category->name,
             'brand' => $brand->name,
             'name' => 'Product after',
             'description' => fake()->sentence(),
